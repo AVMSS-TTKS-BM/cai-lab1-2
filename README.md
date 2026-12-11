@@ -92,7 +92,7 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 
 ### 1. Početno preuzimanje projekta i pravljenje svoje grane
 ```bash
-git clone https://github.com<ime-organizacije>/cai-lab1-2.git
+git clone https://github.com/AVMSS-TTKS-BM/cai-lab1-2.git
 cd cai-lab1-2
 git checkout -b feature/moj-zadatak
 ```
