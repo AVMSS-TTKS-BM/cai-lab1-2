@@ -38,7 +38,7 @@ Ocenjuje se isključivo poštovanje procesa timskog rada i uspešna automatizaci
 ### Korak 1: Kreiranje organizacije i preuzimanje šablona (Vođa tima)
 1. Kreirajte besplatnu **GitHub organizaciju** (npr. `tim-XX-softver`) i pozovite ostale članove tima (`Member` uloga).
 2. Na stranici ovog šablon repozitorijuma kliknite na zeleno dugme **Use this template → Create a new repository**.
-3. Za **Owner** izaberite vašu novu **GitHub organizaciju**, dajte repozitorijumu naziv `task-board`, ostavite ga kao **Public** i kliknite **Create repository**.
+3. Za **Owner** izaberite vašu novu **GitHub organizaciju**, dajte repozitorijumu naziv `cai-lab1-2`, ostavite ga kao **Public** i kliknite **Create repository**.
 
 ### Korak 2: Zaštita glavne grane (Branch Protection)
 1. U vašem novom repozitorijumu idite na **Settings → Branches → Add branch protection rule**.
@@ -70,7 +70,7 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 
 ### Deo A: Postavljanje PHP Backend-a na Render
 1. Registrujte se na [render.com](https://render.com) koristeći GitHub nalog.
-2. Kliknite **New + → Web Service** i izaberite vaš repozitorijum `task-board` iz GitHub organizacije.
+2. Kliknite **New + → Web Service** i izaberite vaš repozitorijum `cai-lab1-2` iz GitHub organizacije.
 3. Popunite sledeća podešavanja:
    * **Root Directory:** `backend`
    * **Language / Runtime:** `Docker`
@@ -92,8 +92,8 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 
 ### 1. Početno preuzimanje projekta i pravljenje svoje grane
 ```bash
-git clone https://github.com<ime-organizacije>/task-board.git
-cd task-board
+git clone https://github.com<ime-organizacije>/cai-lab1-2.git
+cd cai-lab1-2
 git checkout -b feature/moj-zadatak
 ```
 
