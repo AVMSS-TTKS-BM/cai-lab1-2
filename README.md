@@ -96,6 +96,33 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 
 ---
 
+## Kako funkcioniše automatizacija? (GitHub Actions i GitHub Pages)
+
+Pre nego što pokrenete automatizovano postavljanje frontenda, važno je da razumete šta se dešava „ispod haube“ kada spojite kod u `main` granu.
+
+### 1. Šta su GitHub Runner i gotove akcije (`uses: actions/...`)?
+U repozitorijumu ne postoje fajlovi poput `checkout@v4` ili `setup-node@v4` — to su javni, gotovi moduli koje održava sam GitHub. Kada se pokrene skripta `.github/workflows/deploy.yml`, dešava se sledeće:
+
+1. **Podizanje privremenog servera (GitHub Runner):** GitHub u oblaku automatski pokreće potpuno čist, privremeni virtuelni računar (`runs-on: ubuntu-latest`).
+2. **Preuzimanje i izvršavanje akcija:** Na tom serveru se redom preuzimaju i izvršavaju definisani koraci:
+   * `actions/checkout@v4` – klonira vaš repozitorijum na privremeni server kako bi kod bio dostupan.
+   * `actions/setup-node@v4` – instalira Node.js okruženje i kešira pakete koristeći fajl `frontend/package-lock.json` *(zato je obavezno da `package-lock.json` bude poslat na GitHub)*.
+   * `npm ci` i `npm run build` – instalira zavisnosti i kompajlira Svelte 5 aplikaciju u statički `frontend/dist/` folder.
+   * `actions/upload-pages-artifact@v3` i `actions/deploy-pages@v4` – pakuju izgrađeni `dist/` folder i objavljuju ga na javni GitHub Pages domen.
+3. **Gašenje servera:** Čim se objavljivanje završi, privremeni virtuelni računar se automatski briše.
+
+---
+
+### 2. Obavezno podešavanje za GitHub Pages (pre prvog pokretanja akcije)
+Podrazumevano, **GitHub Pages** je isključen na novim repozitorijumima (*Source* je postavljen na `None`). Da bi korak `deploy-pages` uspešno prošao bez greške, potrebno je da **vođa tima** jednom uradi sledeće:
+
+1. Uđite u **Settings** vašeg repozitorijuma u organizaciji.
+2. U levom meniju izaberite **Pages**.
+3. U sekciji **Build and deployment**, pod stavkom **Source**, promenite podešavanje sa *Deploy from a branch* (`None`) na **GitHub Actions**.
+4. Nakon što sačuvate ovo podešavanje, svako sledeće spajanje (*Merge*) u `main` granu koje menja `frontend/` folder automatski će pokrenuti akciju i osvežiti vaš javni sajt.
+
+---
+
 ## Git komandna lista za studente (Cheat Sheet)
 
 ### 1. Početno preuzimanje projekta i pravljenje svoje grane
