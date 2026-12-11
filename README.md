@@ -7,6 +7,7 @@ Cilj vežbi je da kao tim od 3 člana savladate savremeni tok razvoja softvera k
 ---
 
 ### Podaci o timu (Popuniti pre predaje rada putem Pull Request-a)
+
 * **Član 1 (Vođa tima):** Ime Prezime, broj indeksa
 * **Član 2:** Ime Prezime, broj indeksa
 * **Član 3:** Ime Prezime, broj indeksa
@@ -34,18 +35,22 @@ Ocenjuje se isključivo poštovanje procesa timskog rada i uspešna automatizaci
 ## Laboratorijska vežba 1: Timski rad u GitHub organizaciji
 
 ### Korak 1: Kreiranje organizacije i preuzimanje šablona (Vođa tima)
+
 1. Kreirajte besplatnu **GitHub organizaciju** (npr. `tim-XX-softver`) i pozovite ostale članove tima (`Member` uloga).
 2. Na stranici ovog šablon repozitorijuma kliknite na zeleno dugme **Use this template → Create a new repository**.
 3. Za **Owner** izaberite vašu novu **GitHub organizaciju**, dajte repozitorijumu naziv `cai-lab1-2`, ostavite ga kao **Public** i kliknite **Create repository**.
 
 ### Korak 2: Zaštita glavne grane (Branch Protection)
+
 1. U vašem novom repozitorijumu idite na **Settings → Branches → Add branch protection rule**.
 2. Za naziv grane (*Branch name pattern*) unesite `main`.
 3. Uključite opciju **Require a pull request before merging** i postavite **Require approvals: 1**.
 4. Sačuvajte pravilo. Od ovog trenutka niko ne sme direktno da radi `git push` na `main`.
 
 ### Korak 3: Podela zadataka i rad na granama
+
 Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `main` grane:
+
 * **Član 1 (`feature/backend-api`):** Proširuje `backend/index.php` (npr. dodaje polje `author` ili `priority` prilikom kreiranja zadatka).
 * **Član 2 (`feature/frontend-ui`):** Dopunjuje `frontend/src/App.svelte` (prikaz dodatnog polja koje vraća API i unos kroz formu).
 * **Član 3 (`feature/ui-style`):** Uređuje izgled aplikacije u `frontend/src/App.svelte` (CSS stilovi, brojač ukupnih zadataka).
@@ -53,11 +58,13 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 *(Za lokalnu proveru pre slanja na GitHub pokrenite PHP server sa `php -S localhost:8000 -t backend` i frontend sa `cd frontend && npm install && npm run dev`).*
 
 ### Korak 4: Pull Request i Code Review
+
 1. Kada završite izmenu, pošaljite svoju granu na GitHub (`git push -u origin <ime-grane>`).
 2. Otvorite **Pull Request** ka `main` grani sa jasnim opisom šta je urađeno.
 3. Drugi član tima otvara tab **Files changed**, ostavlja bar jedan komentar na konkretnu liniju koda, a nakon dogovora klikće **Approve** i **Merge pull request**.
 
 ### Korak 5: Simulacija konflikta (Merge Conflict)
+
 1. Dva člana tima na svojim odvojenim granama menjaju **isti red** u ovom `README.md` fajlu (npr. upisuju podatke o članovima tima na vrh fajla).
 2. Prvi član spaja svoj PR u `main`.
 3. Drugi član povlači najnovije izmene sa `main` grane (`git pull origin main`), lokalno rešava konflikt u editoru, pravi novi *commit* i završava spajanje svog PR-a.
@@ -67,6 +74,7 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 ## Laboratorijska vežba 2: Automatizovani deployment (CI/CD)
 
 ### Deo A: Postavljanje PHP Backend-a na Render
+
 1. Registrujte se na [render.com](https://render.com) koristeći GitHub nalog.
 2. Kliknite **New + → Web Service** i izaberite vaš repozitorijum `cai-lab1-2` iz GitHub organizacije.
 3. Popunite sledeća podešavanja:
@@ -74,9 +82,11 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
    * **Language / Runtime:** `Docker`
    * **Branch:** `main`
    * **Instance Type:** `Free`
+
 4. Kliknite **Deploy Web Service**. Kada status postane **Live**, kopirajte dobijeni javni URL (npr. `https://onrender.com`).
 
 ### Deo B: Povezivanje i postavljanje Svelte 5 Frontend-a na GitHub Pages
+
 1. Otvorite novu granu `ci/production-url`.
 2. U fajlu `frontend/src/App.svelte` zamenite `http://localhost:8000` sa vašim novim Render URL-om (pazite da ne ostane kosa crta `/` na kraju adrese).
 3. Otvorite Pull Request i spojite ga u `main` granu.
@@ -89,13 +99,15 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 ## Git komandna lista za studente (Cheat Sheet)
 
 ### 1. Početno preuzimanje projekta i pravljenje svoje grane
+
 ```bash
-git clone https://github.com<ime-organizacije>/cai-lab1-2.git
+git clone https://github.com/AVMSS-TTKS-BM/cai-lab1-2.git
 cd cai-lab1-2
 git checkout -b feature/moj-zadatak
 ```
 
 ### 2. Čuvanje i slanje izmena na GitHub
+
 ```bash
 git status
 git add .
@@ -104,14 +116,18 @@ git push -u origin feature/moj-zadatak
 ```
 
 ### 3. Ažuriranje vaše grane najnovijim izmenama sa `main`-a
+
 ```bash
 git pull origin main
 ```
 
 ### 4. Rešavanje Merge konflikta u terminalu
+
 Kada `git pull origin main` prijavi konflikt u fajlu (npr. `README.md`):
+
 1. Otvorite fajl u editoru, obrišite oznake `<<<<<<< HEAD`, `=======` i `>>>>>>> main` i ostavite ispravan tekst.
 2. Sačuvajte fajl i završite spajanje:
+
 ```bash
 git add README.md
 git commit -m "Rešen merge konflikt u README.md"
@@ -119,6 +135,7 @@ git push
 ```
 
 ### 5. Povratak na `main` nakon što je vaš PR spojen (Merged)
+
 ```bash
 git checkout main
 git pull origin main
