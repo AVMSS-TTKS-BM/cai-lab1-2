@@ -36,7 +36,7 @@
 				newTitle = '';
 			}
 		} catch (err) {
-			errorMsg = 'Greška pri slanju zadatka.';
+			errorMsg = 'Greška pri slanju zadatka!';
 		}
 	}
 
