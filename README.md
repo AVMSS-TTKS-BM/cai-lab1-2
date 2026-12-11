@@ -1,2 +1,143 @@
 # cai-lab1-2
 Cloud Application Engineering labs 1-2 project repository template
+# Laboratorijske vežbe: Timski razvoj (GitHub Flow) i CI/CD Deployment
+
+Cilj vežbi je da kao tim od 3 člana savladate savremeni tok razvoja softvera koristeći **GitHub organizaciju**, rad sa granama, *Pull Request*-ove, pregled koda (*Code Review*) i automatsko postavljanje aplikacije na internet (**Render** za PHP backend i **GitHub Pages** za Svelte 5 frontend).
+
+> **Napomena:** Početni kod aplikacije (šablon) je već pripremljen u ovom repozitorijumu kako biste se fokusirali na **timski proces rada, upravljanje verzijama i automatizaciju isporuke softvera (CI/CD)**, a ne na pisanje aplikacije od nule.
+
+---
+
+### Podaci o timu (Popuniti pre predaje rada putem Pull Request-a)
+* **Član 1 (Vođa tima):** Ime Prezime, broj indeksa
+* **Član 2:** Ime Prezime, broj indeksa
+* **Član 3:** Ime Prezime, broj indeksa
+* **Frontend URL (GitHub Pages):** `https://...`
+* **Backend API URL (Render):** `https://...`
+
+---
+
+## Kriterijumi za ocenjivanje (Ukupno: 20 poena)
+
+Ocenjuje se isključivo poštovanje procesa timskog rada i uspešna automatizacija deployment-a, prema sledećoj tabeli:
+
+| Kategorija | Šta je potrebno ispuniti za maksimalan broj poena | Poeni |
+| :--- | :--- | :---: |
+| **1. Organizacija i zaštita** | Projekat je u okviru GitHub organizacije, svi članovi tima su dodati kao članovi (*Members*), a `main` grana ima aktivno **Branch Protection** pravilo (obavezan Pull Request + minimum 1 odobrenje pre spajanja). | **2** |
+| **2. Paralelni rad na granama** | Svi članovi tima rade isključivo na sopstvenim `feature/*` granama. Na `main` grani nema direktnih *commit*-ova (*push*-eva). | **2** |
+| **3. Pull Request i Code Review** | Svaki član tima ima bar jedan spojen *Pull Request* ka `main` grani. Pre spajanja, kolega iz tima je ostavio konkretan komentar na liniju koda (*Review comment*) i dao odobrenje (*Approve*). | **3** |
+| **4. Rešavanje konflikta** | U istoriji repozitorijuma vidi se da je tim namerno izazvao i uspešno rešio bar jedan **Merge conflict** na zajedničkom fajlu (`README.md`). | **3** |
+| **5. PHP Backend na Render-u** | Backend servis je uspešno postavljen na Render preko Docker-a, javni URL je aktivan, `GET` vraća JSON listu, a `POST` uspešno dodaje novi zadatak. | **4** |
+| **6. GitHub Actions CI/CD** | U tabu *Actions* postoji uspešno izvršen *workflow* (zelena kvačica) koji se pokrenuo automatski nakon spajanja izmena u `main` granu. | **3** |
+| **7. Integrisana live aplikacija** | Javni GitHub Pages link otvara Svelte 5 aplikaciju koja bez CORS ili 404 grešaka komunicira sa Render PHP serverom u realnom vremenu. | **3** |
+
+---
+
+## Laboratorijska vežba 1: Timski rad u GitHub organizaciji
+
+### Korak 1: Kreiranje organizacije i preuzimanje šablona (Vođa tima)
+1. Kreirajte besplatnu **GitHub organizaciju** (npr. `tim-XX-softver`) i pozovite ostale članove tima (`Member` uloga).
+2. Na stranici ovog šablon repozitorijuma kliknite na zeleno dugme **Use this template → Create a new repository**.
+3. Za **Owner** izaberite vašu novu **GitHub organizaciju**, dajte repozitorijumu naziv `task-board`, ostavite ga kao **Public** i kliknite **Create repository**.
+
+### Korak 2: Zaštita glavne grane (Branch Protection)
+1. U vašem novom repozitorijumu idite na **Settings → Branches → Add branch protection rule**.
+2. Za naziv grane (*Branch name pattern*) unesite `main`.
+3. Uključite opciju **Require a pull request before merging** i postavite **Require approvals: 1**.
+4. Sačuvajte pravilo. Od ovog trenutka niko ne sme direktno da radi `git push` na `main`.
+
+### Korak 3: Podela zadataka i rad na granama
+Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `main` grane:
+* **Član 1 (`feature/backend-api`):** Proširuje `backend/index.php` (npr. dodaje polje `author` ili `priority` prilikom kreiranja zadatka).
+* **Član 2 (`feature/frontend-ui`):** Dopunjuje `frontend/src/App.svelte` (prikaz dodatnog polja koje vraća API i unos kroz formu).
+* **Član 3 (`feature/ui-style`):** Uređuje izgled aplikacije u `frontend/src/App.svelte` (CSS stilovi, brojač ukupnih zadataka).
+
+*(Za lokalnu proveru pre slanja na GitHub pokrenite PHP server sa `php -S localhost:8000 -t backend` i frontend sa `cd frontend && npm install && npm run dev`).*
+
+### Korak 4: Pull Request i Code Review
+1. Kada završite izmenu, pošaljite svoju granu na GitHub (`git push -u origin <ime-grane>`).
+2. Otvorite **Pull Request** ka `main` grani sa jasnim opisom šta je urađeno.
+3. Drugi član tima otvara tab **Files changed**, ostavlja bar jedan komentar na konkretnu liniju koda, a nakon dogovora klikće **Approve** i **Merge pull request**.
+
+### Korak 5: Simulacija konflikta (Merge Conflict)
+1. Dva člana tima na svojim odvojenim granama menjaju **isti red** u ovom `README.md` fajlu (npr. upisuju podatke o članovima tima na vrh fajla).
+2. Prvi član spaja svoj PR u `main`.
+3. Drugi član povlači najnovije izmene sa `main` grane (`git pull origin main`), lokalno rešava konflikt u editoru, pravi novi *commit* i završava spajanje svog PR-a.
+
+---
+
+## Laboratorijska vežba 2: Automatizovani deployment (CI/CD)
+
+### Deo A: Postavljanje PHP Backend-a na Render
+1. Registrujte se na [render.com](https://render.com) koristeći GitHub nalog.
+2. Kliknite **New + → Web Service** i izaberite vaš repozitorijum `task-board` iz GitHub organizacije.
+3. Popunite sledeća podešavanja:
+   * **Root Directory:** `backend`
+   * **Language / Runtime:** `Docker`
+   * **Branch:** `main`
+   * **Instance Type:** `Free`
+4. Kliknite **Deploy Web Service**. Kada status postane **Live**, kopirajte dobijeni javni URL (npr. `https://onrender.com`).
+
+### Deo B: Povezivanje i postavljanje Svelte 5 Frontend-a na GitHub Pages
+1. Otvorite novu granu `ci/production-url`.
+2. U fajlu `frontend/src/App.svelte` zamenite `http://localhost:8000` sa vašim novim Render URL-om (pazite da ne ostane kosa crta `/` na kraju adrese).
+3. Otvorite Pull Request i spojite ga u `main` granu.
+4. U podešavanjima GitHub repozitorijuma idite na **Settings → Pages** i pod *Build and deployment → Source* izaberite **GitHub Actions**.
+5. Otvorite tab **Actions** u repozitorijumu i sačekajte da se *workflow* uspešno završi (zelena kvačica).
+6. Na vrh ovog `README.md` fajla (putem novog Pull Request-a) upišite dobijene javne linkove aplikacije.
+
+---
+
+## Git komandna lista za studente (Cheat Sheet)
+
+### 1. Početno preuzimanje projekta i pravljenje svoje grane
+```bash
+git clone https://github.com<ime-organizacije>/task-board.git
+cd task-board
+git checkout -b feature/moj-zadatak
+```
+
+### 2. Čuvanje i slanje izmena na GitHub
+```bash
+git status
+git add .
+git commit -m "Opis šta je urađeno"
+git push -u origin feature/moj-zadatak
+```
+
+### 3. Ažuriranje vaše grane najnovijim izmenama sa `main`-a
+```bash
+git pull origin main
+```
+
+### 4. Rešavanje Merge konflikta u terminalu
+Kada `git pull origin main` prijavi konflikt u fajlu (npr. `README.md`):
+1. Otvorite fajl u editoru, obrišite oznake `<<<<<<< HEAD`, `=======` i `>>>>>>> main` i ostavite ispravan tekst.
+2. Sačuvajte fajl i završite spajanje:
+```bash
+git add README.md
+git commit -m "Rešen merge konflikt u README.md"
+git push
+```
+
+### 5. Povratak na `main` nakon što je vaš PR spojen (Merged)
+```bash
+git checkout main
+git pull origin main
+```
+
+---
+
+## Česte greške i kako ih rešiti (Troubleshooting)
+
+1. **Aplikacija dugo učitava zadatke pri prvom otvaranju (30–50 sekundi):** Besplatan plan na Render-u automatski „uspava“ server nakon 15 minuta neaktivnosti. Sačekajte 30-ak sekundi i osvežite stranicu (F5).
+2. **Dodati zadaci nestaju nakon nekog vremena na Render-u:** Besplatni web servisi koriste privremeni (*ephemeral*) fajl sistem, pa se `tasks.json` resetuje pri svakom ponovnom pokretanju servera. Važno je da upis radi tokom aktivne sesije.
+3. **Greška `Blocked by CORS policy`:** Proverite da li na vrhu `backend/index.php` stoje sva tri `header("Access-Control-Allow-...")` reda pre bilo kakvog ispisa i da li u `App.svelte` nema kose crte na kraju Render URL-a.
+4. **GitHub Pages prikazuje belu stranicu ili `404 Not Found`:** Proverite da li u `frontend/vite.config.js` postoji `base: './'`.
+5. **GitHub Action pada na `npm ci`:** U `frontend` folderu nedostaje `package-lock.json`. Pokrenite lokalno `npm install` u `frontend` folderu i pošaljite fajl na GitHub.
+6. **Greška `protected branch hook declined` pri `git push origin main`:** Zaštita `main` grane radi. Napravite novu granu (`git checkout -b ime-grane`), pošaljite nju i otvorite *Pull Request*.
+7. **Render javlja `Dockerfile: no such file or directory`:** Na Render-u u **Settings → Build & Deploy** upišite `backend` u polje **Root Directory** i pokrenite *Manual Deploy*.
+8. **Repozitorijum organizacije se ne vidi na Render-u:** Servis na Render-u treba da podigne vođa tima (vlasnik organizacije) ili je potrebno na GitHub-u odobriti pristup organizaciji (*Settings → Applications → Authorized OAuth Apps → Render → Grant*).
+9. **Reaktivnost u Svelte 5 ne radi:** Koristite Svelte 5 sintaksu (`onsubmit={addTask}` bez dvotačke i dodelu nove vrednosti nizu `tasks = [...tasks, created]`).
+10. **Konflikt u `package-lock.json`:** Ne rešavajte ga ručno; pokrenite `git checkout --theirs frontend/package-lock.json`, zatim `cd frontend && npm install`, pa `git add` i `git commit`.
+
