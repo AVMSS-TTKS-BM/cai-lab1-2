@@ -55,6 +55,15 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 * **Član 2 (`feature/frontend-ui`):** Dopunjuje `frontend/src/App.svelte` (prikaz dodatnog polja koje vraća API i unos kroz formu).
 * **Član 3 (`feature/ui-style`):** Uređuje izgled aplikacije u `frontend/src/App.svelte` (CSS stilovi, brojač ukupnih zadataka).
 
+> **Zašto koristimo prefiks `feature/` u nazivu grane?**
+> Prefiks `feature/` (kao i znak `/`) **nije referenca na udaljeni server**, već standardna industrijska konvencija imenovanja grana u timskom radu. Za Git je `feature/backend-api` običan naziv grane, ali kosa crta (`/`) omogućava GitHub-u i editorima (poput VS Code-a) da grane pregledno grupišu kao foldere i da ceo tim odmah zna svrhu svake grane:
+> * `feature/...` – razvoj nove funkcionalnosti (npr. `feature/backend-api`)
+> * `fix/...` – ispravka greške u kodu (npr. `fix/cors-error`)
+> * `ci/...` – podešavanje deployment-a i automatizacije (npr. `ci/production-url`)
+> 
+> *(Napomena: Pošto Git interno pravi podfolder `feature`, ne možete istovremeno imati granu pod nazivom `feature` i granu `feature/backend-api`).*
+> Git server razlikuje oznaku `/` kao deo teksta u imenu grane od iste oznake `/` koja se odnosi na granu sa udaljene lokacije, jer odvojeno beleži lokalne i udaljene repozitorijume, ali treba izbegavati iste prefikse u nazivu grane kao što se zovu reference na udaljene servere, npr. u našem slučaju treba izbegavati `git add remote feature <adresa>`
+
 *(Za lokalnu proveru pre slanja na GitHub pokrenite PHP server sa `php -S localhost:8000 -t backend` i frontend sa `cd frontend && npm install && npm run dev`).*
 
 ### Korak 4: Pull Request i Code Review
@@ -78,6 +87,7 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 1. Registrujte se na [render.com](https://render.com) koristeći GitHub nalog.
 2. Kliknite **New + → Web Service** i izaberite vaš repozitorijum `cai-lab1-2` iz GitHub organizacije.
 3. Popunite sledeća podešavanja:
+
    * **Root Directory:** `backend`
    * **Language / Runtime:** `Docker`
    * **Branch:** `main`
@@ -101,6 +111,7 @@ Svaki član tima klonira repozitorijum organizacije i kreira svoju granu iz `mai
 Pre nego što pokrenete automatizovano postavljanje frontenda, važno je da razumete šta se dešava „ispod haube“ kada spojite kod u `main` granu.
 
 ### 1. Šta su GitHub Runner i gotove akcije (`uses: actions/...`)?
+
 U repozitorijumu ne postoje fajlovi poput `checkout@v4` ili `setup-node@v4` — to su javni, gotovi moduli koje održava sam GitHub. Kada se pokrene skripta `.github/workflows/deploy.yml`, dešava se sledeće:
 
 1. **Podizanje privremenog servera (GitHub Runner):** GitHub u oblaku automatski pokreće potpuno čist, privremeni virtuelni računar (`runs-on: ubuntu-latest`).
@@ -109,11 +120,13 @@ U repozitorijumu ne postoje fajlovi poput `checkout@v4` ili `setup-node@v4` — 
    * `actions/setup-node@v4` – instalira Node.js okruženje i kešira pakete koristeći fajl `frontend/package-lock.json` *(zato je obavezno da `package-lock.json` bude poslat na GitHub)*.
    * `npm ci` i `npm run build` – instalira zavisnosti i kompajlira Svelte 5 aplikaciju u statički `frontend/dist/` folder.
    * `actions/upload-pages-artifact@v3` i `actions/deploy-pages@v4` – pakuju izgrađeni `dist/` folder i objavljuju ga na javni GitHub Pages domen.
+
 3. **Gašenje servera:** Čim se objavljivanje završi, privremeni virtuelni računar se automatski briše.
 
 ---
 
 ### 2. Obavezno podešavanje za GitHub Pages (pre prvog pokretanja akcije)
+
 Podrazumevano, **GitHub Pages** je isključen na novim repozitorijumima (*Source* je postavljen na `None`). Da bi korak `deploy-pages` uspešno prošao bez greške, potrebno je da **vođa tima** jednom uradi sledeće:
 
 1. Uđite u **Settings** vašeg repozitorijuma u organizaciji.
